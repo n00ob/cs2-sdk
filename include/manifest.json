@@ -1,7 +1,7 @@
 {
-  "build_number": 14184,
-  "checks_ok": true,
-  "generated_at": "2026-09-25T18:31:54.394461100+01:00",
+  "build_number": 14202,
+  "checks_ok": false,
+  "generated_at": "2026-12-30T23:26:26.726571+01:00",
   "modules": [
     "client.dll",
     "engine2.dll",
@@ -26,7 +26,7 @@
   "offsets_ok": true,
   "process": "cs2.exe",
   "signature_counts": {
-    "found": 577,
+    "found": 552,
     "total": 578
   },
   "signatures_ok": true

@@ -1,0 +1,3 @@
+22:26:32 [WARN] FrameStageNotify: pattern re-anchored via previous prologue: client.dll -> 0xB67ED0 (was 0xB67EA0); database needs the new pattern
+22:26:45 [WARN] CBasePlayerPawn_RemovePlayerItem: pattern re-anchored via previous prologue: server.dll -> 0xB01CF0 (was 0xB01CF0); database needs the new pattern
+22:26:48 [WARN] 1 Pattern(s) matched more than once in their .text section — consider tightening

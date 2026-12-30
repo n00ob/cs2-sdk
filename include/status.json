@@ -1,124 +1,260 @@
 {
-  "auto_healed": [],
-  "build_number": 14184,
+  "auto_healed": [
+    {
+      "module": "client.dll",
+      "name": "FrameStageNotify",
+      "old_pattern": "48 89 5C 24 ? 48 89 6C 24 ? 57 48 83 EC ? 48 8B F9 33 ED",
+      "pattern": "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48",
+      "to": "0xB67ED0"
+    },
+    {
+      "module": "server.dll",
+      "name": "RemovePlayerItem",
+      "old_pattern": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8",
+      "pattern": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC 30 48 8B DA 48 8B",
+      "to": "0xB01CF0"
+    }
+  ],
+  "build_number": 14202,
   "checks": [
     {
-      "detail": "577 of 578 entries resolve; 1 need re-anchoring",
+      "detail": "552 of 578 entries resolve; 26 need re-anchoring",
       "items": [
+        {
+          "module": "client.dll",
+          "name": "BulkRegenIterator"
+        },
+        {
+          "module": "client.dll",
+          "name": "CalcViewmodel"
+        },
+        {
+          "module": "client.dll",
+          "name": "DrawLegs"
+        },
+        {
+          "module": "client.dll",
+          "name": "FirstPersonLegs"
+        },
+        {
+          "module": "client.dll",
+          "name": "GetChatObject"
+        },
+        {
+          "module": "client.dll",
+          "name": "GetViewModelOffsets"
+        },
+        {
+          "module": "client.dll",
+          "name": "GetWeaponInAccuracyRecoveryTime"
+        },
+        {
+          "module": "client.dll",
+          "name": "GloveApply_PerTick"
+        },
+        {
+          "module": "client.dll",
+          "name": "IsOverwatch"
+        },
+        {
+          "module": "client.dll",
+          "name": "RegenerateWeaponSkin"
+        },
+        {
+          "module": "client.dll",
+          "name": "RegenerateWeaponSkin_v2"
+        },
+        {
+          "module": "client.dll",
+          "name": "C_CSWeaponBase_GetRecoilOffset"
+        },
+        {
+          "module": "client.dll",
+          "name": "C_CSWeaponBase_UpdateAccuracyPenalty"
+        },
+        {
+          "module": "client.dll",
+          "name": "HudDeathNotice_ClearNotices"
+        },
+        {
+          "module": "client.dll",
+          "name": "pWeaponRecoilTable"
+        },
+        {
+          "module": "engine2.dll",
+          "name": "PostEventAbstract"
+        },
+        {
+          "module": "engine2.dll",
+          "name": "InternalProcessPacketEntities"
+        },
+        {
+          "module": "networksystem.dll",
+          "name": "ProcessMessages"
+        },
+        {
+          "module": "networksystem.dll",
+          "name": "SendNetMessage"
+        },
+        {
+          "module": "networksystem.dll",
+          "name": "pNetworkSystem"
+        },
         {
           "module": "server.dll",
           "name": "GameSystem_Think_CheckSteamBan"
+        },
+        {
+          "module": "soundsystem.dll",
+          "name": "pSoundChannels"
+        },
+        {
+          "module": "soundsystem.dll",
+          "name": "pSoundSystem"
+        },
+        {
+          "module": "soundsystem.dll",
+          "name": "SomeUtlSymbolFunc"
+        },
+        {
+          "module": "client.dll",
+          "name": "C_EconItemView_GetBasePlayerWeaponVData"
+        },
+        {
+          "module": "client.dll",
+          "name": "C_CSWeaponBase_UpdateCompositeMaterialSet"
         }
       ],
       "name": "signatures_resolve",
       "status": "warn"
     },
     {
-      "detail": "every pattern matches exactly once in its module",
-      "items": [],
+      "detail": "1 pattern(s) match more than once",
+      "items": [
+        {
+          "matches": 2,
+          "module": "client.dll",
+          "name": "DispatchEffect"
+        }
+      ],
       "name": "patterns_unique",
-      "status": "pass"
+      "status": "fail"
     },
     {
-      "detail": "no pattern needed re-anchoring",
-      "items": [],
+      "detail": "2 pattern(s) stopped matching and were re-anchored through the previous dump's prologue bytes; the new patterns are published here and must be copied into database.rs (tools/verify/heal.py --apply)",
+      "items": [
+        {
+          "module": "client.dll",
+          "name": "FrameStageNotify",
+          "old_pattern": "48 89 5C 24 ? 48 89 6C 24 ? 57 48 83 EC ? 48 8B F9 33 ED",
+          "pattern": "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48",
+          "rva": "0xB67ED0"
+        },
+        {
+          "module": "server.dll",
+          "name": "RemovePlayerItem",
+          "old_pattern": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8",
+          "pattern": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC 30 48 8B DA 48 8B",
+          "rva": "0xB01CF0"
+        }
+      ],
       "name": "patterns_healed",
-      "status": "pass"
+      "status": "warn"
     },
     {
-      "detail": "11 global pairs agree",
+      "detail": "1 pair(s) have only one side resolved",
       "items": [
         {
           "global": "dwGameRules",
-          "global_rva": "0x255A858",
+          "global_rva": "0x255E3F8",
           "module": "client.dll",
           "ok": true,
           "signature": "pGameRules",
-          "signature_rva": "0x255A858"
+          "signature_rva": "0x255E3F8"
         },
         {
           "global": "dwSensitivity",
-          "global_rva": "0x255B3A8",
+          "global_rva": "0x255BC48",
           "module": "client.dll",
           "ok": true,
           "signature": "pSensitivity",
-          "signature_rva": "0x255B3A8"
+          "signature_rva": "0x255BC48"
         },
         {
           "global": "dwPrediction",
-          "global_rva": "0x255E560",
+          "global_rva": "0x255E9C0",
           "module": "client.dll",
           "ok": true,
           "signature": "pPrediction",
-          "signature_rva": "0x255E560"
+          "signature_rva": "0x255E9C0"
         },
         {
           "global": "dwGlowManager",
-          "global_rva": "0x255A870",
+          "global_rva": "0x255B110",
           "module": "client.dll",
           "ok": true,
           "signature": "pGlowManager",
-          "signature_rva": "0x255A870"
+          "signature_rva": "0x255B110"
         },
         {
           "global": "dwLocalPlayerController",
-          "global_rva": "0x2535598",
+          "global_rva": "0x2536300",
           "module": "client.dll",
           "ok": true,
           "signature": "pLocalPlayerController",
-          "signature_rva": "0x2535598"
+          "signature_rva": "0x2536300"
         },
         {
           "global": "dwCSGOInput",
-          "global_rva": "0x2573B40",
+          "global_rva": "0x2574560",
           "module": "client.dll",
           "ok": true,
           "signature": "pCSGOInputInstance",
-          "signature_rva": "0x2573B40"
+          "signature_rva": "0x2574560"
         },
         {
           "global": "dwBuildNumber",
-          "global_rva": "0x61D1E8",
+          "global_rva": "0x6B2D18",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pBuildNumber",
-          "signature_rva": "0x61D1E8"
+          "signature_rva": "0x6B2D18"
         },
         {
           "global": "dwNetworkGameClient",
-          "global_rva": "0x91B1C0",
+          "global_rva": "0x9AFB70",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pNetworkGameClient",
-          "signature_rva": "0x91B1C0"
+          "signature_rva": "0x9AFB70"
         },
         {
           "global": "dwWindowWidth",
-          "global_rva": "0x91F540",
+          "global_rva": "0x9B42D8",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pWindowWidth",
-          "signature_rva": "0x91F540"
+          "signature_rva": "0x9B42D8"
         },
         {
           "global": "dwWindowHeight",
-          "global_rva": "0x91F544",
+          "global_rva": "0x9B42DC",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pWindowHeight",
-          "signature_rva": "0x91F544"
+          "signature_rva": "0x9B42DC"
         },
         {
           "global": "dwSoundSystem",
-          "global_rva": "0x535340",
+          "global_rva": "0x532440",
           "module": "soundsystem.dll",
-          "ok": true,
+          "ok": false,
           "signature": "pSoundSystem",
-          "signature_rva": "0x535340"
+          "signature_rva": null
         }
       ],
       "name": "global_twins",
-      "status": "pass"
+      "status": "warn"
     },
     {
       "detail": "every module-relative global lands in a data section",
@@ -127,7 +263,7 @@
       "status": "pass"
     },
     {
-      "detail": "464 function targets start after padding",
+      "detail": "447 function targets start after padding",
       "items": [],
       "name": "function_prologues",
       "status": "pass"
@@ -151,44 +287,186 @@
       "status": "pass"
     },
     {
-      "detail": "every hand-verified offset in the feature recipes was verified on this build",
-      "items": [],
+      "detail": "6 hand-verified offset(s) were verified on an older build — re-check them",
+      "items": [
+        {
+          "feature": "Entity list",
+          "field": "CGameEntitySystem::chunk array",
+          "verified_on": 14184
+        },
+        {
+          "feature": "Entity list",
+          "field": "CEntityIdentity::m_pEntity",
+          "verified_on": 14184
+        },
+        {
+          "feature": "Entity list",
+          "field": "CEntityIdentity::handle",
+          "verified_on": 14184
+        },
+        {
+          "feature": "ESP",
+          "field": "CModel::bone count",
+          "verified_on": 14184
+        },
+        {
+          "feature": "ESP",
+          "field": "CModel::bone names",
+          "verified_on": 14184
+        },
+        {
+          "feature": "Skin changer",
+          "field": "C_CSWeaponBase::composite material set",
+          "verified_on": 14184
+        }
+      ],
       "name": "verified_manual",
-      "status": "pass"
+      "status": "warn"
     },
     {
-      "detail": "27 feature hooks name signatures that resolved",
-      "items": [],
+      "detail": "2 feature hook(s) name a signature that did not resolve",
+      "items": [
+        {
+          "feature": "Skin changer",
+          "module": "client.dll",
+          "signature": "C_CSWeaponBase_UpdateCompositeMaterialSet"
+        },
+        {
+          "feature": "Knife changer",
+          "module": "client.dll",
+          "signature": "C_CSWeaponBase_UpdateCompositeMaterialSet"
+        }
+      ],
       "name": "verified_hooks",
-      "status": "pass"
+      "status": "fail"
     },
     {
-      "detail": "44 weapons: the session had 5 spawned, so the full table read earlier on this CS2 patch was kept (CCSWeaponBaseVData did not change)",
+      "detail": "no weapon entities in the session",
       "items": [],
       "name": "weapons_snapshot",
-      "status": "pass"
+      "status": "warn"
     }
   ],
-  "client_version": "2000917",
+  "client_version": "2000955",
   "dumper_version": "2.1.8",
-  "generated_at": "2026-09-25T18:31:54.394461100+01:00",
+  "generated_at": "2026-12-30T23:26:26.726571+01:00",
   "note": "Written by cs2-sdk after every dump. `ok` is false when a check failed; warnings list what to look at. The auto-dump pipeline adds `update`, `auto_healed` and `known_issues`.",
-  "ok": true,
-  "patch_version": "1.41.8.4",
+  "ok": false,
+  "patch_version": "1.42.0.2",
   "signatures": {
-    "found": 577,
+    "found": 552,
     "missing": [
+      {
+        "module": "client.dll",
+        "name": "BulkRegenIterator"
+      },
+      {
+        "module": "client.dll",
+        "name": "CalcViewmodel"
+      },
+      {
+        "module": "client.dll",
+        "name": "DrawLegs"
+      },
+      {
+        "module": "client.dll",
+        "name": "FirstPersonLegs"
+      },
+      {
+        "module": "client.dll",
+        "name": "GetChatObject"
+      },
+      {
+        "module": "client.dll",
+        "name": "GetViewModelOffsets"
+      },
+      {
+        "module": "client.dll",
+        "name": "GetWeaponInAccuracyRecoveryTime"
+      },
+      {
+        "module": "client.dll",
+        "name": "GloveApply_PerTick"
+      },
+      {
+        "module": "client.dll",
+        "name": "IsOverwatch"
+      },
+      {
+        "module": "client.dll",
+        "name": "RegenerateWeaponSkin"
+      },
+      {
+        "module": "client.dll",
+        "name": "RegenerateWeaponSkin_v2"
+      },
+      {
+        "module": "client.dll",
+        "name": "C_CSWeaponBase_GetRecoilOffset"
+      },
+      {
+        "module": "client.dll",
+        "name": "C_CSWeaponBase_UpdateAccuracyPenalty"
+      },
+      {
+        "module": "client.dll",
+        "name": "HudDeathNotice_ClearNotices"
+      },
+      {
+        "module": "client.dll",
+        "name": "pWeaponRecoilTable"
+      },
+      {
+        "module": "engine2.dll",
+        "name": "PostEventAbstract"
+      },
+      {
+        "module": "engine2.dll",
+        "name": "InternalProcessPacketEntities"
+      },
+      {
+        "module": "networksystem.dll",
+        "name": "ProcessMessages"
+      },
+      {
+        "module": "networksystem.dll",
+        "name": "SendNetMessage"
+      },
+      {
+        "module": "networksystem.dll",
+        "name": "pNetworkSystem"
+      },
       {
         "module": "server.dll",
         "name": "GameSystem_Think_CheckSteamBan"
+      },
+      {
+        "module": "soundsystem.dll",
+        "name": "pSoundChannels"
+      },
+      {
+        "module": "soundsystem.dll",
+        "name": "pSoundSystem"
+      },
+      {
+        "module": "soundsystem.dll",
+        "name": "SomeUtlSymbolFunc"
+      },
+      {
+        "module": "client.dll",
+        "name": "C_EconItemView_GetBasePlayerWeaponVData"
+      },
+      {
+        "module": "client.dll",
+        "name": "C_CSWeaponBase_UpdateCompositeMaterialSet"
       }
     ],
     "total": 578,
-    "unique_functions": 527
+    "unique_functions": 506
   },
   "summary": {
-    "pass": 11,
-    "warn": 1,
-    "fail": 0
+    "fail": 2,
+    "pass": 5,
+    "warn": 5
   }
 }

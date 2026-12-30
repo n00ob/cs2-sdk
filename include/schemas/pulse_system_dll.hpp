@@ -3,7 +3,7 @@
 // module:        pulse_system.dll
 // classes:       33
 // enums:         4
-// generated_at:  2026-09-25T17:31:56.094117500+00:00
+// generated_at:  2026-12-30T22:26:27.692542400+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -74,35 +74,142 @@ namespace pulse_system {
         BLUE = 0x4, // MPropertyFriendlyName
     };
 
-    // CPulseCell_Test_MultiOutflow_WithParams_Yielding
-    //   fields: 5
-    //   size: 0x240
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_Test_MultiOutflow_WithParams_Yielding {
-    public:
-        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_Out1                                          , 0xD8) // SignatureOutflow_Continue
-        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_AsyncChild1                                   , 0x120) // SignatureOutflow_Continue
-        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_AsyncChild2                                   , 0x168) // SignatureOutflow_Continue
-        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Resume, m_YieldResume1                                  , 0x1B0) // SignatureOutflow_Resume
-        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Resume, m_YieldResume2                                  , 0x1F8) // SignatureOutflow_Resume
-    };
-
-    // CPulseGraphInstance_TestDomain_FakeEntityOwner
-    //   fields: 0
-    //   size: 0x88
-    class CPulseGraphInstance_TestDomain_FakeEntityOwner {
-    public:
-    };
-
-    // CPulseCell_Step_TestDomainEntFire
+    // CPulseCell_ExampleSelector
     //   fields: 1
-    //   size: 0x50
+    //   size: 0x60
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
-    //   @MPulseEditorHeaderText
-    class CPulseCell_Step_TestDomainEntFire {
+    //   @MPropertyDescription
+    //   @MPulseEditorHeaderIcon
+    //   @MPulseEditorCanvasItemSpecKV3
+    class CPulseCell_ExampleSelector {
     public:
-        SCHEMA_FIELD(::CUtlString                    , m_Input                                         , 0x48) // CUtlString
+        SCHEMA_FIELD(::animationsystem::PulseSelectorOutflowList_t, m_OutflowList                                   , 0x48) // PulseSelectorOutflowList_t
+    };
+
+    // CPulseCell_Test_NoInflow
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_Test_NoInflow {
+    public:
+    };
+
+    // CPulseCell_Val_TestDomainGetEntityName
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CPulseCell_Val_TestDomainGetEntityName {
+    public:
+    };
+
+    // CPulseCell_TestYieldForever
+    //   fields: 0
+    //   size: 0xD8
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_TestYieldForever {
+    public:
+    };
+
+    // CPulseCell_TestWaitWithCursorState
+    //   fields: 2
+    //   size: 0x168
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_TestWaitWithCursorState {
+    public:
+        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeResume                                    , 0xD8) // CPulse_ResumePoint
+        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeFail                                      , 0x120) // CPulse_ResumePoint
+    };
+
+    // CPulseCell_Value_TestValue50
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CPulseCell_Value_TestValue50 {
+    public:
+    };
+
+    // CPulseCell_Outflow_TestRandomYesNo
+    //   fields: 2
+    //   size: 0xD8
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CPulseCell_Outflow_TestRandomYesNo {
+    public:
+        SCHEMA_FIELD(::animationsystem::CPulse_OutflowConnection, m_Yes                                           , 0x48) // CPulse_OutflowConnection [MPropertyFriendlyName, MPropertyDescription]
+        SCHEMA_FIELD(::animationsystem::CPulse_OutflowConnection, m_No                                            , 0x90) // CPulse_OutflowConnection [MPropertyFriendlyName, MPropertyDescription]
+    };
+
+    // CPulseCell_Test_MultiInflow_WithDefault
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_Test_MultiInflow_WithDefault {
+    public:
+    };
+
+    // CPulseCell_TestWaitWithCursorState::InstanceState_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_TestWaitWithCursorState_InstanceState_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nDummy                                        , 0x0) // int32
+    };
+
+    // CPulseCell_Test_MultiInflow_NoDefault
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_Test_MultiInflow_NoDefault {
+    public:
+    };
+
+    // CPulseCell_Step_TestDomainTracepoint
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CPulseCell_Step_TestDomainTracepoint {
+    public:
+    };
+
+    // CPulseGraphInstance_TestDomain_Derived
+    //   fields: 1
+    //   size: 0xD8
+    class CPulseGraphInstance_TestDomain_Derived {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nInstanceValueX                               , 0xD0) // int32
+    };
+
+    // CPulseGraphInstance_TurtleGraphics
+    //   fields: 0
+    //   size: 0xB0
+    class CPulseGraphInstance_TurtleGraphics {
+    public:
+    };
+
+    // CPulseCell_Test_MultiOutflow_WithParams_Yielding::CursorState_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_Test_MultiOutflow_WithParams_Yielding_CursorState_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , nTestStep                                       , 0x0) // int32
+    };
+
+    // CPulseCell_ExampleCriteria
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CPulseCell_ExampleCriteria {
+    public:
     };
 
     // CPulseGraphInstance_TestDomain
@@ -132,22 +239,34 @@ namespace pulse_system {
         SCHEMA_FIELD(bool                            , m_bPenUp                                        , 0xE8) // bool
     };
 
-    // CPulseCell_Step_TestDomainTracepoint
+    // CPulseGraphInstance_TestDomain_FakeEntityOwner
     //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CPulseCell_Step_TestDomainTracepoint {
+    //   size: 0x88
+    class CPulseGraphInstance_TestDomain_FakeEntityOwner {
     public:
     };
 
-    // CPulseCell_Test_MultiOutflow_WithParams_Yielding::CursorState_t
-    //   fields: 1
-    //   size: 0x4
+    // CPulseCell_TestWaitWithCursorState::CursorState_t
+    //   fields: 5
+    //   size: 0x24
     //   @MGetKV3ClassDefaults
-    class CPulseCell_Test_MultiOutflow_WithParams_Yielding_CursorState_t {
+    class CPulseCell_TestWaitWithCursorState_CursorState_t {
     public:
-        SCHEMA_FIELD(std::int32_t                    , nTestStep                                       , 0x0) // int32
+        SCHEMA_FIELD(float                           , flWaitValue                                     , 0x0) // float32
+        SCHEMA_FIELD(bool                            , bFail                                           , 0x4) // bool
+        SCHEMA_FIELD(HYieldedCursor                  , m_hSelfCursor                                   , 0x8) // HYieldedCursor
+        SCHEMA_FIELD(HPulseCellBase                  , m_hSelfCellInstanceUntyped                      , 0x14) // HPulseCellBase
+        SCHEMA_FIELD(HPulseCell<CPulseCell_TestWaitWithCursorState>, m_hSelfCellInstance                             , 0x1C) // HPulseCell<CPulseCell_TestWaitWithCursorState>
+    };
+
+    // CPulseCell_ExampleCriteria::Criteria_t
+    //   fields: 3
+    //   size: 0xC
+    class CPulseCell_ExampleCriteria_Criteria_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flFloatValue1                                 , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flFloatValue2                                 , 0x4) // float32
+        SCHEMA_FIELD(bool                            , m_bMyBool                                       , 0x8) // bool
     };
 
     // CPulseCell_TestYieldWithObservables
@@ -163,103 +282,6 @@ namespace pulse_system {
         SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeResume                                    , 0x208) // CPulse_ResumePoint
     };
 
-    // CPulseCell_Step_TestDomainDestroyFakeEntity
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CPulseCell_Step_TestDomainDestroyFakeEntity {
-    public:
-    };
-
-    // CPulseCell_ExampleCriteria::Criteria_t
-    //   fields: 3
-    //   size: 0xC
-    class CPulseCell_ExampleCriteria_Criteria_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flFloatValue1                                 , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flFloatValue2                                 , 0x4) // float32
-        SCHEMA_FIELD(bool                            , m_bMyBool                                       , 0x8) // bool
-    };
-
-    // CPulseCell_ExampleSelector
-    //   fields: 1
-    //   size: 0x60
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    //   @MPulseEditorHeaderIcon
-    //   @MPulseEditorCanvasItemSpecKV3
-    class CPulseCell_ExampleSelector {
-    public:
-        SCHEMA_FIELD(::animationsystem::PulseSelectorOutflowList_t, m_OutflowList                                   , 0x48) // PulseSelectorOutflowList_t
-    };
-
-    // CPulseCell_TestWaitWithCursorState::InstanceState_t
-    //   fields: 1
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_TestWaitWithCursorState_InstanceState_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nDummy                                        , 0x0) // int32
-    };
-
-    // CPulseCell_ExampleCriteria
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CPulseCell_ExampleCriteria {
-    public:
-    };
-
-    // CPulseCell_TestWaitWithAutoTracepoints
-    //   fields: 2
-    //   size: 0x128
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CPulseCell_TestWaitWithAutoTracepoints {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_TracePrefix                                   , 0xD8) // CUtlString
-        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeResume                                    , 0xE0) // CPulse_ResumePoint
-    };
-
-    // CPulseCell_Step_TestDomainCreateFakeEntity
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CPulseCell_Step_TestDomainCreateFakeEntity {
-    public:
-    };
-
-    // CPulseCell_Value_TestValue50
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CPulseCell_Value_TestValue50 {
-    public:
-    };
-
-    // CPulseCell_Val_TestDomainGetEntityName
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CPulseCell_Val_TestDomainGetEntityName {
-    public:
-    };
-
-    // CPulseGraphInstance_TestDomain_UseReadOnlyBlackboardView
-    //   fields: 0
-    //   size: 0xD0
-    class CPulseGraphInstance_TestDomain_UseReadOnlyBlackboardView {
-    public:
-    };
-
     // CPulseCell_Val_TestDomainFindEntityByName
     //   fields: 0
     //   size: 0x48
@@ -267,15 +289,6 @@ namespace pulse_system {
     //   @MPropertyFriendlyName
     class CPulseCell_Val_TestDomainFindEntityByName {
     public:
-    };
-
-    // CTestDomainDerived_Cursor
-    //   fields: 2
-    //   size: 0xE0
-    class CTestDomainDerived_Cursor {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nCursorValueA                                 , 0xD8) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nCursorValueB                                 , 0xDC) // int32
     };
 
     // CPulseCell_Outflow_TestExplicitYesNo
@@ -290,11 +303,39 @@ namespace pulse_system {
         SCHEMA_FIELD(::animationsystem::CPulse_OutflowConnection, m_No                                            , 0x90) // CPulse_OutflowConnection [MPropertyFriendlyName]
     };
 
-    // CPulseCell_TestYieldForever
-    //   fields: 0
-    //   size: 0xD8
+    // CPulseCell_Step_TestDomainEntFire
+    //   fields: 1
+    //   size: 0x50
     //   @MGetKV3ClassDefaults
-    class CPulseCell_TestYieldForever {
+    //   @MPropertyFriendlyName
+    //   @MPulseEditorHeaderText
+    class CPulseCell_Step_TestDomainEntFire {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_Input                                         , 0x48) // CUtlString
+    };
+
+    // CPulseGraphInstance_TestDomain_UseReadOnlyBlackboardView
+    //   fields: 0
+    //   size: 0xD0
+    class CPulseGraphInstance_TestDomain_UseReadOnlyBlackboardView {
+    public:
+    };
+
+    // CPulseCell_Step_TestDomainCreateFakeEntity
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CPulseCell_Step_TestDomainCreateFakeEntity {
+    public:
+    };
+
+    // CPulseCell_Step_TestDomainDestroyFakeEntity
+    //   fields: 0
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CPulseCell_Step_TestDomainDestroyFakeEntity {
     public:
     };
 
@@ -308,6 +349,19 @@ namespace pulse_system {
         SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_Out2                                          , 0x90) // SignatureOutflow_Continue
     };
 
+    // CPulseCell_Test_MultiOutflow_WithParams_Yielding
+    //   fields: 5
+    //   size: 0x240
+    //   @MGetKV3ClassDefaults
+    class CPulseCell_Test_MultiOutflow_WithParams_Yielding {
+    public:
+        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_Out1                                          , 0xD8) // SignatureOutflow_Continue
+        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_AsyncChild1                                   , 0x120) // SignatureOutflow_Continue
+        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Continue, m_AsyncChild2                                   , 0x168) // SignatureOutflow_Continue
+        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Resume, m_YieldResume1                                  , 0x1B0) // SignatureOutflow_Resume
+        SCHEMA_FIELD(::animationsystem::SignatureOutflow_Resume, m_YieldResume2                                  , 0x1F8) // SignatureOutflow_Resume
+    };
+
     // TestComponent_t
     //   fields: 1
     //   size: 0x10
@@ -316,65 +370,24 @@ namespace pulse_system {
         SCHEMA_FIELD(::CUtlString                    , m_ComponentData                                 , 0x8) // CUtlString
     };
 
-    // CPulseGraphInstance_TestDomain_Derived
-    //   fields: 1
-    //   size: 0xD8
-    class CPulseGraphInstance_TestDomain_Derived {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nInstanceValueX                               , 0xD0) // int32
-    };
-
-    // CPulseCell_Test_MultiInflow_WithDefault
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_Test_MultiInflow_WithDefault {
-    public:
-    };
-
-    // CPulseGraphInstance_TurtleGraphics
-    //   fields: 0
-    //   size: 0xB0
-    class CPulseGraphInstance_TurtleGraphics {
-    public:
-    };
-
-    // CPulseCell_TestWaitWithCursorState
+    // CPulseCell_TestWaitWithAutoTracepoints
     //   fields: 2
-    //   size: 0x168
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_TestWaitWithCursorState {
-    public:
-        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeResume                                    , 0xD8) // CPulse_ResumePoint
-        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeFail                                      , 0x120) // CPulse_ResumePoint
-    };
-
-    // CPulseCell_Test_MultiInflow_NoDefault
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_Test_MultiInflow_NoDefault {
-    public:
-    };
-
-    // CPulseCell_Test_NoInflow
-    //   fields: 0
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_Test_NoInflow {
-    public:
-    };
-
-    // CPulseCell_Outflow_TestRandomYesNo
-    //   fields: 2
-    //   size: 0xD8
+    //   size: 0x128
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CPulseCell_Outflow_TestRandomYesNo {
+    class CPulseCell_TestWaitWithAutoTracepoints {
     public:
-        SCHEMA_FIELD(::animationsystem::CPulse_OutflowConnection, m_Yes                                           , 0x48) // CPulse_OutflowConnection [MPropertyFriendlyName, MPropertyDescription]
-        SCHEMA_FIELD(::animationsystem::CPulse_OutflowConnection, m_No                                            , 0x90) // CPulse_OutflowConnection [MPropertyFriendlyName, MPropertyDescription]
+        SCHEMA_FIELD(::CUtlString                    , m_TracePrefix                                   , 0xD8) // CUtlString
+        SCHEMA_FIELD(::animationsystem::CPulse_ResumePoint, m_WakeResume                                    , 0xE0) // CPulse_ResumePoint
+    };
+
+    // CTestDomainDerived_Cursor
+    //   fields: 2
+    //   size: 0xE0
+    class CTestDomainDerived_Cursor {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nCursorValueA                                 , 0xD8) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nCursorValueB                                 , 0xDC) // int32
     };
 
     // CPulseCell_TestEnums
@@ -386,19 +399,6 @@ namespace pulse_system {
     public:
         SCHEMA_FIELD(PulseTestEnumColor_t            , m_nReferenceColor                               , 0x48) // PulseTestEnumColor_t
         SCHEMA_FIELD(PulseTestEnumFlags_t            , m_nReferenceFlags                               , 0x4C) // PulseTestEnumFlags_t
-    };
-
-    // CPulseCell_TestWaitWithCursorState::CursorState_t
-    //   fields: 5
-    //   size: 0x24
-    //   @MGetKV3ClassDefaults
-    class CPulseCell_TestWaitWithCursorState_CursorState_t {
-    public:
-        SCHEMA_FIELD(float                           , flWaitValue                                     , 0x0) // float32
-        SCHEMA_FIELD(bool                            , bFail                                           , 0x4) // bool
-        SCHEMA_FIELD(HYieldedCursor                  , m_hSelfCursor                                   , 0x8) // HYieldedCursor
-        SCHEMA_FIELD(HPulseCellBase                  , m_hSelfCellInstanceUntyped                      , 0x14) // HPulseCellBase
-        SCHEMA_FIELD(HPulseCell<CPulseCell_TestWaitWithCursorState>, m_hSelfCellInstance                             , 0x1C) // HPulseCell<CPulseCell_TestWaitWithCursorState>
     };
 
 } // namespace pulse_system
